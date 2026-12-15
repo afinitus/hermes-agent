@@ -502,7 +502,7 @@ class FALVideoGenProvider(VideoGenProvider):
         managed = managed_gateway is not None
         # References route to the family's reference-to-video endpoint; anything it cannot honour is refused, never dropped.
         refusal = references.refusal(family_id, refs, managed=managed, image_url=image_url_norm, end_image_url=end_image_norm,
-                                     camera_motion=camera_norm)
+                                     camera_motion=camera_norm, duration=duration)
         if refusal:
             return _fal_error(refusal[0], refusal[1], prompt, model=family_id)
         modality_used = "reference" if refs else "image" if image_url_norm else "text"
