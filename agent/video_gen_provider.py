@@ -54,7 +54,13 @@ class VideoGenProvider(CatalogProviderBase):
         accepted values) advertise the ``end_image_url`` / ``camera_motion`` kwargs; a
         provider may repeat them per model in ``list_models`` entries. Optional
         ``accepts_local_image_paths`` (bool): ``generate`` takes local file paths for its
-        image inputs itself, so ``video_generate`` hands them over un-inlined."""
+        image inputs itself, so ``video_generate`` hands them over un-inlined. Reference
+        counts ``max_reference_images`` / ``max_reference_videos`` / ``max_reference_audios``
+        (0 = not taken) advertise the ``reference_*_urls`` lists for the selected model and
+        route, and ``min_reference_images`` a required minimum; ``video_generate`` refuses
+        lists the provider does not advertise instead of dropping them. Reference videos and
+        audio reach ``generate`` as given (URL, ``data:`` URL or local path): a provider
+        advertising them resolves local files itself."""
         return {
             "modalities": ["text"], "aspect_ratios": list(COMMON_ASPECT_RATIOS),
             "resolutions": list(COMMON_RESOLUTIONS), "max_duration": 10, "min_duration": 1,
@@ -75,7 +81,9 @@ class VideoGenProvider(CatalogProviderBase):
         ignored. Known optional kwargs: ``upscale`` (bool), a post-generation high-res
         pass (providers that honor it report ``upscaled: True`` in ``extra``);
         ``end_image_url`` (str), the last frame of an image-to-video job; ``camera_motion``
-        (str), one of the model's ``camera_motions``. A provider that cannot honour an
+        (str), one of the model's ``camera_motions``; ``reference_video_urls`` /
+        ``reference_audio_urls`` (list of str), reference-to-video inputs beside
+        ``reference_image_urls``. A provider that cannot honour an
         end frame or camera move it was given returns an error rather than dropping it."""
 
 
