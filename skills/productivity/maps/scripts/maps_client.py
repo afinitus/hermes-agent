@@ -758,8 +758,8 @@ def _format_duration(seconds):
     minutes = seconds / 60
     if minutes < 60:
         return f"{round(minutes, 1)} min"
-    hours = int(minutes // 60)
-    remaining = round(minutes % 60)
+    # Round the total first so e.g. 1h59m40s becomes "2h 0min", not "1h 60min".
+    hours, remaining = divmod(round(minutes), 60)
     return f"{hours}h {remaining}min"
 
 
